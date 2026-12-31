@@ -57,6 +57,6 @@ jobs:
           else
             gh release create "$VERSION" "$APK" --repo "$GITHUB_REPOSITORY" \
               --title "铁路导航 ${VERSION}" \
-              --notes "v1.2：方向箭头缩小、双指缩放不跳动、已走过线路灰色、地图瓦片本地缓存（IndexedDB）、车次信息移到速度右侧、到站天气单行显示、隧道一键开关；原生 LocationManager 定位 + GPS 测速。" \
+              --notes "v1.2：方向箭头缩小、双指缩放不跳动、已走过线路灰色、地图瓦片本地缓存（IndexedDB）、车次信息移到速度右侧、到站天气单行显示、隧道一键开关、按车速沿线路航位推算连续平滑前进；原生 LocationManager 定位 + GPS 测速。" \
               --latest
           fi
