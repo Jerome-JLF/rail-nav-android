@@ -5,10 +5,18 @@
 
 ## 下载安装
 
-- 最新安装包：<https://github.com/Jerome-JLF/rail-nav-android/releases/latest>（下载 `RailNav-v1.1.apk`，约 3.9 MB）
+- 最新安装包：<https://github.com/Jerome-JLF/rail-nav-android/releases/latest>（下载 `RailNav-v1.2.apk`，约 3.9 MB）
 - 首次打开会申请 **定位权限**（选“使用应用时允许”+“精确位置”，否则只能查线路、不能测速和导航）和 **通知权限**（导航中的常驻通知，可不给，只影响通知栏显示）。
 
 ## 更新日志
+
+### v1.2（2026-12-31）
+- 方向箭头缩小，不再遮挡定位点
+- 修复双指缩放松手时画面跳动：缩放平滑吸附到整数级，全程绕双指中点锚定
+- 导航已走过的线路改为灰色显示
+- 地图瓦片本地缓存（IndexedDB，持久化 + 内存 LRU，上限约 9000 张）；看过的区域断网也能显示
+- HUD 调整：车次 + 到站信息移到速度右侧，到站天气单行显示不换行
+- 右侧工具栏新增**隧道一键开关**（开/关隧道线与隧道标签）
 
 ### v1.1（2026-12-31）
 - 选好路线后在地图上标出沿途**隧道**（深色粗线 + 白色虚线，带里程标签，点线可看长度）
@@ -58,8 +66,8 @@ keys/railnav.keystore.b64   签名密钥（自用）
 ANDROID_HOME=/path/to/android-sdk JAVA_HOME=/path/to/jdk17 ./build.sh
 ```
 
-- 产物：`dist/RailNav-v1.1.apk`
-- 推送到 `main` 后 GitHub Actions 跑同一个 `build.sh`，并更新 Release `v1.1` 的附件
+- 产物：`dist/RailNav-v1.2.apk`
+- 推送到 `main` 后 GitHub Actions 跑同一个 `build.sh`，并更新 Release `v1.2` 的附件
 - H5 页面来源默认是线上页的干净版 `index.html`（见 `tools/build_apk_assets.py` 的 `DEFAULT_H5_SOURCE`）；网页更新后改这个地址，或在 Actions 里手动运行 `build-apk` 并填写 `h5_source`
 
 ## 签名
