@@ -1,0 +1,62 @@
+name: build-apk
+
+on:
+  workflow_dispatch:
+    inputs:
+      h5_source:
+        description: 'H5 页面来源（URL 或仓库内路径），留空用默认地址'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: v1.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 准备 Android SDK 组件
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)"
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          yes | "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0" >/dev/null
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools"
+
+      - name: 构建 APK
+        env:
+          H5_SOURCE: ${{ github.event.inputs.h5_source }}
+        run: bash build.sh
+
+      - name: 上传构建产物（Artifacts）
+        uses: actions/upload-artifact@v4
+        with:
+          name: RailNav-${{ env.VERSION }}
+          path: dist/*.apk
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK="dist/RailNav-${VERSION}.apk"
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$VERSION" "$APK" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$VERSION" "$APK" --repo "$GITHUB_REPOSITORY" \
+              --title "铁路导航 ${VERSION}" \
+              --notes "原生定位版 APK：系统 LocationManager（GPS + 网络定位）实时定位与 GPS 测速，导航期间前台服务保活 + 屏幕常亮。" \
+              --latest
+          fi

@@ -1,0 +1,6 @@
+build/
+dist/
+assets/index.html
+res/drawable/ic_launcher.png
+keys/*.keystore
+*.apk
