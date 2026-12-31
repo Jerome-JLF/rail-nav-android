@@ -12,7 +12,7 @@ BRIDGE = os.path.join(ROOT, "tools", "native_bridge.js")
 OUT = os.path.join(ROOT, "assets", "index.html")
 
 # 默认：豆包妙搭线上页「铁路导航」的干净版 index.html（已注入过本桥的副本也兼容，检测到 __nativeLoc 就不重复注入）
-DEFAULT_H5_SOURCE = "https://aka.doubaocdn.com/s/Lm03U6fHSY"
+DEFAULT_H5_SOURCE = "https://aka.doubaocdn.com/s/re0BXqrgM8"
 
 
 def load_html(src):
