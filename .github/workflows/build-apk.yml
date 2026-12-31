@@ -19,7 +19,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VERSION: v1.0
+      VERSION: v1.1
     steps:
       - uses: actions/checkout@v4
 
@@ -57,6 +57,6 @@ jobs:
           else
             gh release create "$VERSION" "$APK" --repo "$GITHUB_REPOSITORY" \
               --title "铁路导航 ${VERSION}" \
-              --notes "原生定位版 APK：系统 LocationManager（GPS + 网络定位）实时定位与 GPS 测速，导航期间前台服务保活 + 屏幕常亮。" \
+              --notes "v1.1：路线隧道标注、到站天气、贴线平滑定位与方向箭头、已走过线路换色、车次详情弹窗、路线抽屉、拖动暂停跟随 10 秒自动恢复；原生 LocationManager 定位 + GPS 测速，导航前台服务保活 + 屏幕常亮。" \
               --latest
           fi
